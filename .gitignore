@@ -32,5 +32,8 @@ venv/
 dist/
 build/
 
+# Generated standalone web page (rebuild with scripts/build-web.py)
+web/
+
 # Logs
 *.log
