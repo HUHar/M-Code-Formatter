@@ -16,6 +16,37 @@ und das Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ---
 
+## [2.0.2] – 2026-04-22
+
+### Sicherheit / Safety — ⚠️ wichtiger Fix
+- **Umlaute und andere Nicht-ASCII-Buchstaben in Identifier-Namen**
+  (`Müller`, `Größe`, `Übersicht`, `Straße`, `naïve`, Griechisch, Kyrillisch,
+  CJK etc.) wurden vom Tokenizer fälschlicherweise an jedem solchen Zeichen
+  gesplittet. Der Pretty-Printer hat dann Leerzeichen dazwischengesetzt:
+  aus `Müller` wurde `M ü ller` — **syntaktisch kaputter M-Code**.
+- Besonders heikel: der Canonical-Check hat die Veränderung **nicht** erkannt,
+  weil er denselben fehlerhaften Tokenizer verwendet hat. Die „Inhalt bleibt
+  garantiert unverändert"-Garantie war damit in dieser Kategorie umgangen.
+- **Behoben** durch Umstellung des Identifier-Regex auf Unicode-Property-
+  Escapes (`\p{L}`, `\p{N}`, `\p{M}`, `\p{Pc}`, `\p{Cf}` mit `u`-Flag), wie
+  es der M-Sprachspezifikation entspricht. `#"…"`-Quoted Identifier waren
+  nie betroffen.
+- **Empfehlung:** Alle vorherigen Versionen (`v1.0.0`, `v1.0.1`, `v2.0.0`,
+  `v2.0.1`) haben denselben Bug. Wer mit deutschem / französischem /
+  griechischem / CJK-M-Code arbeitet, sollte auf v2.0.2 upgraden.
+
+### Hinzugefügt / Added
+- Regressionstests in `tests/edge-cases.test.js` für Umlaute, `ß`, Accents,
+  Griechisch, CJK und German-Quoted-Identifier (`#"Geänderter Typ"`).
+  Die Tests prüfen jetzt zusätzlich zum Canonical-Vergleich auch, dass
+  erwartete Identifier-Literale tatsächlich im Output auftauchen — das ist
+  strenger als reiner Canonical-Vergleich und hätte den v2.0.1-Bug gefangen.
+
+### Geändert / Changed
+- Manifest-Version auf `2.0.2`.
+
+---
+
 ## [2.0.1] – 2026-04-20
 
 ### Behoben / Fixed
@@ -78,6 +109,7 @@ und das Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
   Strings, Zahlen, Kommentare, Operatoren, Quoted Identifier.
 
 [Unreleased]: ./extension
+[2.0.2]: ./releases/v2.0.2
 [2.0.1]: ./releases/v2.0.1
 [1.0.1]: ./releases/v1.0.1
 

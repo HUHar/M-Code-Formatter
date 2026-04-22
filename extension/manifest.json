@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "M-Code-Formatierer v2",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "description": "Formatiert M-Code (Power Query) – Popup + Formatier-Button direkt im Dataflow-/Mashup-Editor (Power BI / Fabric). Inhalt des Codes bleibt unverändert.",
   "action": {
     "default_popup": "popup.html",

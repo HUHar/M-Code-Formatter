@@ -118,9 +118,15 @@
       }
 
       // identifier / keyword
-      if (/[A-Za-z_]/.test(c)) {
+      // Unicode-aware: the M language spec allows letters, digits, marks,
+      // connector punctuation and formatting characters in identifiers, not
+      // just ASCII. `Müller`, `Größe`, Greek, Cyrillic, CJK etc. must all be
+      // recognised as a SINGLE identifier — splitting them would insert a
+      // space and silently break the code (and, historically, fool the
+      // canonical safety check since both sides would tokenize the same way).
+      if (/[\p{L}_]/u.test(c)) {
         let j = i + 1;
-        while (j < n && /[A-Za-z0-9_]/.test(src[j])) j++;
+        while (j < n && /[\p{L}\p{N}\p{M}\p{Pc}\p{Cf}]/u.test(src[j])) j++;
         const val = src.slice(i, j);
         tokens.push({ type: KEYWORDS.has(val) ? 'kw' : 'id', value: val });
         i = j; continue;
