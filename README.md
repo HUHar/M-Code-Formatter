@@ -58,8 +58,8 @@ Die Ordner unter [`releases/`](./releases) sind 1:1 ladbare Snapshots:
 
 | Version | Ordner | Inhalt |
 |--------:|--------|--------|
-| 2.0.1   | [`releases/v2.0.1/`](./releases/v2.0.1) | Popup + In-Editor-Button (aktuell) |
-| 1.0.1   | [`releases/v1.0.1/`](./releases/v1.0.1) | Nur Popup |
+| 2.0.1 | [`releases/v2.0.1/`](./releases/v2.0.1) | Popup + In-Editor-Button (aktuell) |
+| 1.0.1 | [`releases/v1.0.1/`](./releases/v1.0.1) | Nur Popup |
 
 > Wenn du parallel mehrere Versionen geladen hast, deaktiviere die nicht
 > benötigte unter `chrome://extensions`, damit nicht mehrere Buttons in der
@@ -113,7 +113,7 @@ Für den In-Editor-Anwendungsfall kommt zusätzlich:
 
 ## Projektstruktur
 
-```
+```text
 M-Code-Formatierer/
 ├── README.md                ← (du bist hier)
 ├── README.en.md             ← englische Variante
@@ -240,4 +240,3 @@ Versionierung: [Semantic Versioning](https://semver.org/lang/de/).
 ## Lizenz
 
 [MIT](./LICENSE) © 2026 Ulrik Harnisch
-     
